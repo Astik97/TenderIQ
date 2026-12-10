@@ -292,8 +292,12 @@ def upload():
             # --------------------------------------------
             # Empty Filename
             # --------------------------------------------
+             
+            if not file.filename:
+                flash("Invalid filename.", "error")
+                return redirect("/dashboard")
 
-            if file.filename == "":
+            elif file.filename == "":
                 continue
 
             filename = secure_filename(file.filename)

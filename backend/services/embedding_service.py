@@ -14,86 +14,119 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
-# =========================================================
-# Load Model (Loads Only Once)
-# =========================================================
-
-model = SentenceTransformer("all-MiniLM-L6-v2")
 
 # =========================================================
-# Generate Embedding
+# Model Configuration
+# =========================================================
+
+MODEL_NAME = "all-MiniLM-L6-v2"
+model = None
+
+
+# =========================================================
+# Load Model Only When Required
+# =========================================================
+
+def get_model():
+
+    global model
+
+    if model is None:
+
+        print("[Embedding Service] Loading Sentence Transformer...")
+
+        model = SentenceTransformer(
+            MODEL_NAME,
+            device="cpu"
+        )
+
+        print("[Embedding Service] Model loaded successfully.")
+
+    return model
+
+
+# =========================================================
+# Generate Single Embedding
 # =========================================================
 
 def generate_embedding(text):
-    """
-    Generate embedding for a single clause.
 
-    Parameters
-    ----------
-    text : str
-
-    Returns
-    -------
-    numpy.ndarray
-    """
-
-    if not text or not text.strip():
+    if not text:
         return None
 
-    embedding = model.encode(text,
-        convert_to_numpy=True,
-        convert_to_tensor=False,
-        normalize_embeddings=True)
+    transformer = get_model()
 
-    return embedding
+    return transformer.encode(
+        text,
+        convert_to_numpy=True
+    )
+
 
 # =========================================================
 # Generate Multiple Embeddings
 # =========================================================
 
-def generate_embeddings(texts: list[str]):
-    """
-    Generate embeddings for multiple clauses.
-
-    Parameters
-    ----------
-    texts : list[str]
-
-    Returns
-    -------
-    numpy.ndarray
-    """
+def generate_embeddings(texts):
 
     if not texts:
-        return np.empty((0,384))
+        return []
 
-    embeddings = model.encode(texts,
-        convert_to_numpy=True,
-        convert_to_tensor=False,
-        normalize_embeddings=True)
+    transformer = get_model()
 
-    return embeddings
+    return transformer.encode(
+        texts,
+        convert_to_numpy=True
+    )
+
 
 # =========================================================
-# Similarity Matrix
+# Calculate Cosine Similarity
+# =========================================================
+
+def calculate_similarity(embedding1, embedding2):
+
+    if embedding1 is None or embedding2 is None:
+        return 0.0
+
+    embedding1 = np.asarray(embedding1).reshape(1, -1)
+    embedding2 = np.asarray(embedding2).reshape(1, -1)
+
+    similarity_matrix = cosine_similarity(
+        embedding1,
+        embedding2
+    )
+
+    similarity = float(similarity_matrix[0][0])
+
+    return round(similarity * 100, 2)
+
+# =========================================================
+# Calculate Similarity Matrix
 # =========================================================
 
 def calculate_similarity_matrix(embeddings1, embeddings2):
     """
-    Calculate cosine similarity matrix between
-    all clauses of Tender A and Tender B.
-
-    Parameters
-    ----------
-    embeddings1 : numpy.ndarray
-    embeddings2 : numpy.ndarray
+    Calculates cosine similarity between every embedding
+    from Tender 1 and every embedding from Tender 2.
 
     Returns
     -------
     numpy.ndarray
+        A 2D similarity matrix.
     """
 
-    if len(embeddings1) == 0 or len(embeddings2) == 0:
-        return np.empty((0,0))
+    if embeddings1 is None or embeddings2 is None:
+        return np.empty((0, 0))
 
-    return cosine_similarity(embeddings1,embeddings2)
+    if len(embeddings1) == 0 or len(embeddings2) == 0:
+        return np.empty((0, 0))
+
+    embeddings1 = np.asarray(embeddings1)
+    embeddings2 = np.asarray(embeddings2)
+
+    similarity_matrix = cosine_similarity(
+        embeddings1,
+        embeddings2
+    )
+
+    return similarity_matrix

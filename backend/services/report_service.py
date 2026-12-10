@@ -321,7 +321,16 @@ def generate_footer(comparison):
 # Main Generator
 # =========================================================
 
-def generate_report(tender1_name,tender2_name,comparison):
+def generate_report(
+    tender1_name,
+    tender2_name,
+    comparison,
+    ai_summary=None,
+    analytics=None,
+    insights=None,
+    chart_data=None,
+    recommendation_summary=None
+):
 
     report = ""
 

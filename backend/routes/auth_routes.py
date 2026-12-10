@@ -28,7 +28,7 @@ def login():
         cursor = conn.cursor()
 
         query = """
-        SELECT id,username,password
+        SELECT id, username, password_hash
         FROM users
         WHERE email=%s
         """
@@ -117,7 +117,7 @@ def register():
             (
                 username,
                 email,
-                password
+                password_hash
             )
             VALUES
             (%s,%s,%s)

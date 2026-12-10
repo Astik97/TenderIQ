@@ -15,6 +15,7 @@ Responsible for
 """
 
 from backend.utils.db import get_connection
+import pymysql
 
 # =========================================================
 # Get User History
@@ -38,7 +39,7 @@ def get_user_history(user_id):
 
     try:
         conn = get_connection()
-        cursor = conn.cursor(dictionary=True)
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
 
         query = """
         SELECT id,
@@ -92,7 +93,7 @@ def get_history_by_id(report_id, user_id):
 
     try:
         conn = get_connection()
-        cursor = conn.cursor(dictionary=True)
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
 
         query = """
         SELECT id,
@@ -150,7 +151,7 @@ def search_history(user_id, keyword):
 
     try:
         conn = get_connection()
-        cursor = conn.cursor(dictionary=True)
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
 
         query = """
         SELECT cr.id, 
@@ -256,7 +257,7 @@ def get_recent_history(user_id, limit=5):
 
     try:
         conn = get_connection()
-        cursor = conn.cursor(dictionary=True)
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
 
         query = """ 
         SELECT cr.id,
@@ -312,7 +313,7 @@ def get_dashboard_history(user_id):
 
     try:
         conn = get_connection()
-        cursor = conn.cursor(dictionary=True)
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
 
         query = """
         SELECT COUNT(*) AS total_comparisons,
@@ -368,7 +369,7 @@ def history_statistics(user_id):
 
     try:
         conn = get_connection()
-        cursor = conn.cursor(dictionary=True)
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
 
         # ------------------------------------
         # Match Level Distribution

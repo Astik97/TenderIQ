@@ -11,6 +11,7 @@ Responsible for
 =========================================================
 """
 
+import pymysql
 from backend.utils.db import get_connection
 from backend.services.embedding_service import generate_embedding
 from sklearn.metrics.pairwise import cosine_similarity
@@ -42,7 +43,7 @@ def search_by_keyword(user_id, keyword):
 
     try:
         conn = get_connection()
-        cursor = conn.cursor(dictionary=True)
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
 
         query = """
         SELECT id,
@@ -113,7 +114,7 @@ def search_by_embedding(user_id, query, threshold=50):
             return []
 
         conn = get_connection()
-        cursor = conn.cursor(dictionary=True)
+        cursor = conn.cursor(pymysql.cursors.DictCursor)
 
         query_sql = """
         SELECT id,
@@ -137,12 +138,27 @@ def search_by_embedding(user_id, query, threshold=50):
 
             if not text.strip():
                 continue
-
+            
             document_embedding = generate_embedding(text)
-            score = cosine_similarity([query_embedding],[document_embedding])[0][0]
-            similarity = round(score * 100, 2)
-
-            if similarity >= threshold:
+        
+            if document_embedding is None:
+                continue
+        
+            query_vector = query_embedding.reshape(1, -1)
+            document_vector = document_embedding.reshape(1, -1)
+        
+            similarity_matrix = cosine_similarity(
+                query_vector,
+                document_vector
+            )
+        
+            score = similarity_matrix[0][0]
+        
+            similarity = round(
+                float(score) * 100,2
+            )
+        
+        if similarity >= threshold:
                 results.append({
                     "id": tender["id"],
                     "tender_name": tender["tender_name"],
