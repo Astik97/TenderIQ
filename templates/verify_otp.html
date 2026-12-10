@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TenderIQ - Verify OTP</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/verify_otp.css') }}">
+</head>
+<body>
+    <div class="otp-card">
+        <div class="brand-title">TenderIQ</div>
+        <div class="brand-subtitle">AI-Assisted Tender Comparison &amp; Analysis Platform</div>
+
+        <div class="info-pill">
+            {% if purpose == 'register' %}
+                Account Activation: Enter the 6-digit OTP sent to <strong>{{ email }}</strong>
+            {% elif purpose == 'first_login' %}
+                First-Time Login Verification: Enter the 6-digit OTP sent to <strong>{{ email }}</strong> to activate two-step verification.
+            {% else %}
+                Two-Step Verification: Enter the 6-digit OTP sent to <strong>{{ email }}</strong>
+            {% endif %}
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/verify-otp" method="POST">
+            <input
+                type="text"
+                name="otp"
+                class="otp-input"
+                maxlength="6"
+                pattern="\d{6}"
+                inputmode="numeric"
+                placeholder="000000"
+                autocomplete="one-time-code"
+                required
+                autofocus
+            >
+            <button type="submit" class="btn-primary">Verify &amp; Continue</button>
+        </form>
+
+        <div class="actions-row">
+            <form action="/resend-otp" method="POST" style="display:inline;">
+                <button type="submit" class="btn-link">Resend OTP</button>
+            </form>
+            <a href="/login" class="back-link">Back to Login</a>
+        </div>
+    </div>
+</body>
+</html>

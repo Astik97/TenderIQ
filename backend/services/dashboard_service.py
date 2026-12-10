@@ -8,11 +8,15 @@ Responsible for
 2. Tender Statistics
 3. Comparison Statistics
 4. Similarity Statistics
+5. Redis Read-Through Caching
 =========================================================
 """
 
 import pymysql
 from backend.utils.db import get_connection
+from backend.utils.redis_client import get_cache, set_cache
+
+DASHBOARD_CACHE_TTL = 600  # 10 minutes
 
 
 def _fetch_count(query, params):
@@ -339,12 +343,22 @@ def get_monthly_statistics(user_id):
 
 
 # =========================================================
-# Dashboard Summary
+# Dashboard Summary (With Redis Caching)
 # =========================================================
 
-def generate_dashboard_summary(user_id):
-    """Generates the complete dashboard summary."""
-    return {
+def generate_dashboard_summary(user_id, use_cache=True):
+    """
+    Generates the complete dashboard summary, serving from Redis
+    when cached and falling back to MySQL on cache miss.
+    """
+    cache_key = f"dashboard:summary:{user_id}"
+
+    if use_cache:
+        cached_summary = get_cache(cache_key)
+        if cached_summary is not None:
+            return cached_summary
+
+    summary = {
         "total_tenders": get_total_tenders(user_id),
         "total_comparisons": get_total_comparisons(user_id),
         "similarity_statistics": get_similarity_statistics(user_id),
@@ -358,3 +372,6 @@ def generate_dashboard_summary(user_id):
         "high_risk_reports": get_total_high_risk_reports(user_id),
         "critical_risk_reports": get_total_critical_risk_reports(user_id),
     }
+
+    set_cache(cache_key, summary, ttl=DASHBOARD_CACHE_TTL)
+    return summary
