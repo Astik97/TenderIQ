@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Insights &amp; Decision - TenderIQ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/compare.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include "partials/compare_nav.html" %}
+
+        <!-- Component 1: Compact AI Observations Strip -->
+        {% if insights.ai_insights %}
+        <div class="observations-bar">
+            <span class="observations-label">💡 AI Observations</span>
+            <div class="observations-chips">
+                {% for observation in insights.ai_insights %}
+                <div class="observation-chip">
+                    <span class="chip-dot"></span>
+                    <span>{{ observation }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Component 2: Decision & Procurement Risk -->
+        <div class="highlights-section">
+            <div class="highlights-grid">
+                <div class="highlight-card primary">
+                    <h3>Tender Decision: {{ insights.tender_decision }}</h3>
+                    <p>{{ insights.final_recommendation }}</p>
+                </div>
+
+                <div class="highlight-card warning">
+                    <h3>Procurement Risk Summary</h3>
+                    <p><strong>Overall Risk:</strong> {{ insights.procurement_risk.overall }}</p>
+                    <p><strong>High Risk Clauses:</strong> {{ insights.procurement_risk.high }}</p>
+                    <p><strong>Critical Clauses:</strong> {{ insights.procurement_risk.critical }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Component 3: Key Strengths & Major Weaknesses -->
+        <section class="decision-center">
+            <div class="decision-grid">
+                <div class="decision-card">
+                    <h3>Key Strengths</h3>
+                    <ul>
+                        {% for strength in insights.strengths %}
+                        <li>✅ {{ strength }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="decision-card">
+                    <h3>Major Weaknesses</h3>
+                    <ul>
+                        {% for weakness in insights.weaknesses %}
+                        <li>⚠ {{ weakness }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Component 4: Top Changed Clauses (2-Column Compact Grid) -->
+        <div class="insight-card" style="margin: 30px 0;">
+            <h3>Top Changed Clauses</h3>
+            <div class="changed-clauses-grid">
+                {% for item in insights.top_changes %}
+                <div class="mini-card">
+                    {% if item is mapping %}
+                        <b>{{ item.clause }}</b>
+                        <p class="mini-meta">Similarity: {{ item.similarity }}% | Risk: {{ item.risk }}</p>
+                        <p>{{ item.summary }}</p>
+                    {% else %}
+                        <p>{{ item }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Component 5: Clause Recommendations Table -->
+        <section class="decision-center">
+            <div class="decision-card full-width">
+                <h3>Clause Recommendations</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Clause</th>
+                            <th>Similarity</th>
+                            <th>Weight</th>
+                            <th>Risk</th>
+                            <th>Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in recommendation_summary.clause_recommendations %}
+                        <tr>
+                            <td>{{ item.clause }}</td>
+                            <td>{{ item.similarity }}%</td>
+                            <td>{{ item.weight }}</td>
+                            <td>{{ item.risk }}</td>
+                            <td>{{ item.recommendation }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="buttons">
+            <a href="/compare/{{ report_id }}/clauses" class="btn">← Clause Analysis</a>
+            <a href="/compare/{{ report_id }}/analytics" class="btn">Next: Analytics &amp; Rankings →</a>
+        </div>
+    </div>
+</body>
+</html>

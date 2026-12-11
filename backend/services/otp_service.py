@@ -2,18 +2,24 @@ import os
 import secrets
 import smtplib
 import ssl
+from pathlib import Path
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import formataddr
+from dotenv import load_dotenv
 import redis
 from backend.utils.redis_client import get_redis_client
+
+# Always load .env from the project root (A:\tender_comparison_system\.env)
+BASE_DIR = Path(__file__).resolve().parents[2]
+load_dotenv(BASE_DIR / ".env")
 
 OTP_TTL_SECONDS = 300       # 5 minutes
 RESEND_COOLDOWN_SECONDS = 60
 MAX_OTP_ATTEMPTS = 5
 
 
-def _clean_env(key: str, default: str = "") -> str:
+def clean_env(key: str, default: str = "") -> str:
     value = os.getenv(key, default)
     return value.strip().strip('"').strip("'") if value else default
 
@@ -78,16 +84,16 @@ def verify_otp(email: str, purpose: str, submitted_otp: str) -> tuple[bool, str]
 
 
 def send_otp_email(recipient_email: str, otp: str, purpose: str = "Verification") -> bool:
-    """Send the 6-digit OTP via SMTP with 'TenderIQ' as the sender display name."""
-    smtp_host = _clean_env("SMTP_HOST", "smtp.gmail.com")
-    smtp_port = int(_clean_env("SMTP_PORT", "587"))
-    smtp_user = _clean_env("SMTP_USER")
-    SMTP_PASS = _clean_env("SMTP_PASS").replace(" ", "")
-    sender_name = _clean_env("SMTP_SENDER_NAME", "TenderIQ")
+    """Send the 6-digit OTP strictly via SMTP to the recipient's email."""
+    smtp_host = clean_env("SMTP_HOST", "smtp.gmail.com")
+    smtp_port = int(clean_env("SMTP_PORT", "587"))
+    smtp_user = clean_env("SMTP_USER")
+    smtp_pass = clean_env("SMTP_PASS").replace(" ", "")
+    sender_name = clean_env("SMTP_SENDER_NAME", "TenderIQ")
 
-    if not smtp_user or not SMTP_PASS:
-        print(f"[OTP Service - DEV] OTP for {recipient_email} ({purpose}): {otp}")
-        return True
+    if not smtp_user or not smtp_pass:
+        print("[OTP Service] SMTP_USER or SMTP_PASS is missing in .env. Email not sent.")
+        return False
 
     msg = MIMEMultipart("alternative")
     msg["From"] = formataddr((sender_name, smtp_user))
@@ -120,16 +126,17 @@ def send_otp_email(recipient_email: str, otp: str, purpose: str = "Verification"
     try:
         if smtp_port == 465:
             with smtplib.SMTP_SSL(smtp_host, smtp_port, context=context, timeout=15) as server:
-                server.login(smtp_user, SMTP_PASS)
+                server.login(smtp_user, smtp_pass)
                 server.send_message(msg)
         else:
             with smtplib.SMTP(smtp_host, smtp_port, timeout=15) as server:
                 server.ehlo()
                 server.starttls(context=context)
                 server.ehlo()
-                server.login(smtp_user, SMTP_PASS)
+                server.login(smtp_user, smtp_pass)
                 server.send_message(msg)
         return True
     except Exception as e:
         print(f"[OTP Service] Email delivery failed ({smtp_host}:{smtp_port}): {repr(e)}")
         return False
+    

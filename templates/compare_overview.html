@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender Comparison Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/compare.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        {% include "partials/compare_nav.html" %}
+
+        <!-- Major KPI Summary -->
+        <div class="overview-section">
+            <h2>Executive Snapshot</h2>
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <span class="overview-title">Overall Similarity</span>
+                    <div class="score-circle {{ comparison.color }}" style="margin: 12px auto;">
+                        {{ comparison.similarity }}%
+                    </div>
+                    <div class="progress-container">
+                        <div id="progressBar"
+                            class="progress-bar {{ comparison.color }}"
+                            data-progress="{{ comparison.similarity }}">
+                        </div>
+                    </div>
+                    <p style="margin-top: 10px;">
+                        <span class="badge {{ comparison.color }}">{{ comparison.level }}</span>
+                    </p>
+                </div>
+
+                <div class="overview-card">
+                    <span class="overview-title">Clause Coverage</span>
+                    <h2 style="margin: 14px 0 6px;">
+                        {{ comparison.matched_clauses }} / {{ comparison.total_clauses }}
+                    </h2>
+                    <p>Clauses matched semantically</p>
+                    <p style="margin-top: 10px;">
+                        Weighted Similarity: <strong>{{ ai_summary.weighted_similarity }}%</strong>
+                    </p>
+                </div>
+
+                <div class="overview-card">
+                    <span class="overview-title">Risk &amp; AI Engine</span>
+                    <div style="margin: 14px 0;">
+                        <span class="badge bg-{{ ai_summary.risk_badge }}">
+                            {{ ai_summary.risk_icon }} {{ ai_summary.risk_level }}
+                        </span>
+                    </div>
+                    <small>{{ ai_engine }}</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Primary AI Verdict -->
+        <div class="highlights-section">
+            <div class="highlight-card primary">
+                <h3>🧠 AI Verdict: {{ insights.tender_decision }}</h3>
+                <p>{{ recommendation_summary.final_recommendation }}</p>
+            </div>
+        </div>
+
+        <!-- Redirect Cards to Detailed Sub-Pages -->
+        <div class="dashboard-section">
+            <h2>Explore Detailed Analysis</h2>
+            <div class="stats-grid">
+                <a href="/compare/{{ report_id }}/clauses" class="stat-card drilldown-card">
+                    <h4>Clause-by-Clause Comparison</h4>
+                    <p>Search and inspect all <strong>{{ comparison.total_clauses }}</strong> analyzed clauses, side-by-side differences, and clause risk reasons.</p>
+                    <span class="drilldown-cta">Inspect Clauses →</span>
+                </a>
+
+                <a href="/compare/{{ report_id }}/insights" class="stat-card drilldown-card">
+                    <h4>AI Insights &amp; Decision Center</h4>
+                    <p>Review <strong>{{ insights.strengths | length }}</strong> strengths, <strong>{{ insights.weaknesses | length }}</strong> weaknesses, top changed clauses, and clause-level recommendations.</p>
+                    <span class="drilldown-cta">View Insights &amp; Decision →</span>
+                </a>
+
+                <a href="/compare/{{ report_id }}/analytics" class="stat-card drilldown-card">
+                    <h4>Visual Analytics &amp; Rankings</h4>
+                    <p>Explore similarity, risk, and priority charts alongside top and bottom ranked clauses.</p>
+                    <span class="drilldown-cta">Open Charts &amp; Rankings →</span>
+                </a>
+
+                <a href="/compare/{{ report_id }}/report" class="stat-card drilldown-card">
+                    <h4>Printable Executive Report</h4>
+                    <p>Open the consolidated executive summary formatted for printing or PDF export.</p>
+                    <span class="drilldown-cta">Open Formal Report →</span>
+                </a>
+            </div>
+        </div>
+    </div>
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+</body>
+</html>

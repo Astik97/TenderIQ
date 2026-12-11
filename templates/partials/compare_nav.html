@@ -1,0 +1,29 @@
+<div class="header">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+            <h1>Tender Comparison Report</h1>
+            <p>
+                <strong>{{ tender1 }}</strong> vs <strong>{{ tender2 }}</strong>
+            </p>
+        </div>
+        <a href="/dashboard" class="btn">← Back to Dashboard</a>
+    </div>
+</div>
+
+<nav class="compare-subnav" aria-label="Comparison Sections">
+    <a href="/compare/{{ report_id }}" class="subnav-link {{ 'active' if active_tab == 'overview' else '' }}">
+        Overview
+    </a>
+    <a href="/compare/{{ report_id }}/clauses" class="subnav-link {{ 'active' if active_tab == 'clauses' else '' }}">
+        Clause Analysis ({{ comparison.total_clauses }})
+    </a>
+    <a href="/compare/{{ report_id }}/insights" class="subnav-link {{ 'active' if active_tab == 'insights' else '' }}">
+        Insights &amp; Decision
+    </a>
+    <a href="/compare/{{ report_id }}/analytics" class="subnav-link {{ 'active' if active_tab == 'analytics' else '' }}">
+        Analytics &amp; Rankings
+    </a>
+    <a href="/compare/{{ report_id }}/report" class="subnav-link {{ 'active' if active_tab == 'report' else '' }}">
+        Executive Report
+    </a>
+</nav>
