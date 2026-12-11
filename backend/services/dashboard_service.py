@@ -19,7 +19,7 @@ from backend.utils.redis_client import get_cache, set_cache
 DASHBOARD_CACHE_TTL = 600  # 10 minutes
 
 
-def _fetch_count(query, params):
+def fetch_count(query, params):
     """
     Executes a COUNT(*) AS total query and returns an integer scalar.
     """
@@ -55,7 +55,7 @@ def get_total_tenders(user_id):
     FROM tenders
     WHERE user_id = %s
     """
-    return _fetch_count(query, (user_id,))
+    return fetch_count(query, (user_id,))
 
 
 # =========================================================
@@ -69,7 +69,7 @@ def get_total_comparisons(user_id):
     FROM comparison_reports
     WHERE user_id = %s
     """
-    return _fetch_count(query, (user_id,))
+    return fetch_count(query, (user_id,))
 
 
 # =========================================================
@@ -143,7 +143,7 @@ def get_total_excellent_matches(user_id):
     WHERE user_id = %s
       AND similarity >= 80
     """
-    return _fetch_count(query, (user_id,))
+    return fetch_count(query, (user_id,))
 
 
 def get_total_good_matches(user_id):
@@ -155,7 +155,7 @@ def get_total_good_matches(user_id):
       AND similarity >= 65
       AND similarity < 80
     """
-    return _fetch_count(query, (user_id,))
+    return fetch_count(query, (user_id,))
 
 
 def get_total_moderate_matches(user_id):
@@ -167,7 +167,7 @@ def get_total_moderate_matches(user_id):
       AND similarity >= 50
       AND similarity < 65
     """
-    return _fetch_count(query, (user_id,))
+    return fetch_count(query, (user_id,))
 
 
 def get_total_poor_matches(user_id):
@@ -178,7 +178,7 @@ def get_total_poor_matches(user_id):
     WHERE user_id = %s
       AND similarity < 50
     """
-    return _fetch_count(query, (user_id,))
+    return fetch_count(query, (user_id,))
 
 
 # =========================================================
@@ -194,7 +194,7 @@ def get_total_high_risk_reports(user_id):
       AND similarity >= 30
       AND similarity < 50
     """
-    return _fetch_count(query, (user_id,))
+    return fetch_count(query, (user_id,))
 
 
 def get_total_critical_risk_reports(user_id):
@@ -205,7 +205,7 @@ def get_total_critical_risk_reports(user_id):
     WHERE user_id = %s
       AND similarity < 30
     """
-    return _fetch_count(query, (user_id,))
+    return fetch_count(query, (user_id,))
 
 
 # =========================================================

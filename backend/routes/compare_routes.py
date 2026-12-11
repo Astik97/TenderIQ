@@ -45,7 +45,7 @@ compare_bp = Blueprint("compare", __name__)
 REPORT_CACHE_TTL = 86400  # 24 hours
 
 
-def _load_report_context(report_id: int, user_id: int):
+def load_report_context(report_id: int, user_id: int):
     """
     Retrieve the full comparison payload for `report_id` from Redis first,
     falling back to MySQL (`comparison_reports.comparison_result`).
@@ -278,7 +278,7 @@ def compare_overview(report_id):
         flash("Please login first.", "error")
         return redirect("/login")
 
-    ctx = _load_report_context(report_id, session["user_id"])
+    ctx = load_report_context(report_id, session["user_id"])
     if not ctx:
         flash("Comparison report not found.", "error")
         return redirect("/dashboard")
@@ -296,7 +296,7 @@ def compare_clauses(report_id):
         flash("Please login first.", "error")
         return redirect("/login")
 
-    ctx = _load_report_context(report_id, session["user_id"])
+    ctx = load_report_context(report_id, session["user_id"])
     if not ctx:
         flash("Comparison report not found.", "error")
         return redirect("/dashboard")
@@ -314,7 +314,7 @@ def compare_insights(report_id):
         flash("Please login first.", "error")
         return redirect("/login")
 
-    ctx = _load_report_context(report_id, session["user_id"])
+    ctx = load_report_context(report_id, session["user_id"])
     if not ctx:
         flash("Comparison report not found.", "error")
         return redirect("/dashboard")
@@ -332,7 +332,7 @@ def compare_analytics(report_id):
         flash("Please login first.", "error")
         return redirect("/login")
 
-    ctx = _load_report_context(report_id, session["user_id"])
+    ctx = load_report_context(report_id, session["user_id"])
     if not ctx:
         flash("Comparison report not found.", "error")
         return redirect("/dashboard")
@@ -350,7 +350,7 @@ def compare_report(report_id):
         flash("Please login first.", "error")
         return redirect("/login")
 
-    ctx = _load_report_context(report_id, session["user_id"])
+    ctx = load_report_context(report_id, session["user_id"])
     if not ctx:
         flash("Comparison report not found.", "error")
         return redirect("/dashboard")
