@@ -435,3 +435,4 @@ def history_statistics(user_id):
 
         if conn:
             conn.close()
+            
