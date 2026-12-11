@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clause Analysis - TenderIQ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/compare.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include "partials/compare_nav.html" %}
+
+        <div class="search-box">
+            <input type="text" id="clauseSearch" placeholder="Search Clause...">
+        </div>
+
+        <div class="clause-section">
+            <h2>Clause-by-Clause Analysis ({{ comparison.total_clauses }} Clauses)</h2>
+
+            {% for clause in comparison.clause_results %}
+            <div class="clause-card">
+                <div class="clause-header">
+                    <div>
+                        <h3>Clause {{ loop.index }}</h3>
+                        <strong>{{ clause.clause }}</strong>
+                    </div>
+
+                    <div class="clause-summary">
+                        <span class="badge {{ clause.color }}">
+                            {{ clause.similarity }}%
+                        </span>
+                        <p>
+                            Match Level:
+                            <span class="badge {{ clause.color }}">
+                                {{ clause.level }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <button class="toggle-btn" onclick="toggleClause(this)">
+                    View Details
+                </button>
+
+                <div class="clause-details">
+                    <hr>
+                    <h4>Original Clause</h4>
+                    <p>{{ clause.clause }}</p>
+
+                    <h4>Matched Clause</h4>
+                    <p>{{ clause.best_match }}</p>
+
+                    <h4>Difference Summary</h4>
+                    <p>{{ clause.difference.summary }}</p>
+
+                    <div class="risk-box {{ clause.risk_class }}" data-risk="{{ clause.risk.level }}">
+                        <h4>Risk Analysis</h4>
+                        <p><strong>Risk Score:</strong> {{ clause.risk.score }}</p>
+                        <p>
+                            <strong>Risk Level:</strong>
+                            <span class="badge bg-{{ clause.risk_badge }}">
+                                {{ clause.risk_icon }} {{ clause.risk.level }}
+                            </span>
+                        </p>
+                        <p><strong>Reason:</strong> {{ clause.risk.reason }}</p>
+                        <p><strong>Recommendation:</strong> {{ clause.risk.recommendation }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="buttons">
+            <a href="/compare/{{ report_id }}" class="btn">← Back to Overview</a>
+            <a href="/compare/{{ report_id }}/insights" class="btn">Next: Insights &amp; Decision →</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+</body>
+</html>

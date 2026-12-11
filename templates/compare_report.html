@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Report - TenderIQ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/compare.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include "partials/compare_nav.html" %}
+
+        <!-- AI Executive Summary Cards -->
+        <section class="ai-summary-section">
+            <h2>AI Executive Summary</h2>
+            <div class="summary-top">
+                <div class="summary-grid">
+                    {% for card in ai_summary.summary_cards %}
+                    <div class="summary-item">
+                        <strong>{{ card.title }}</strong>
+                        <br>
+                        {% if card.title == "Risk Level" %}
+                            <span class="badge bg-{{ ai_summary.risk_badge }}">
+                                {{ ai_summary.risk_icon }} {{ card.value }}
+                            </span>
+                        {% else %}
+                            <h3>{{ card.value }}</h3>
+                            {% if card.small %}
+                                <small>{{ card.small }}</small>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Overall Assessment -->
+        <div class="report-card">
+            <h2>Overall Assessment</h2>
+            <div class="analysis-box">
+                <p>
+                    The AI engine analyzed <strong>{{ comparison.total_clauses }}</strong>
+                    clauses from <strong>{{ tender1 }}</strong> and <strong>{{ tender2 }}</strong>
+                    using semantic similarity analysis.
+                </p>
+                <br>
+                <p>
+                    Overall similarity was found to be <strong>{{ comparison.similarity }}%</strong>,
+                    resulting in a <strong>{{ comparison.level }}</strong>.
+                </p>
+                <br>
+                <p>{{ ai_summary.analysis_message }}</p>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="/compare/{{ report_id }}" class="btn">← Back to Overview</a>
+            <button onclick="window.print()" class="btn print-btn">🖨 Print Report</button>
+        </div>
+    </div>
+</body>
+</html>
