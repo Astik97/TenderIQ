@@ -33,14 +33,14 @@ def get_model():
 
     if model is None:
 
-        print("[Embedding Service] Loading Sentence Transformer...")
+        print("Loading Sentence Transformer...")
 
         model = SentenceTransformer(
             MODEL_NAME,
             device="cpu"
         )
 
-        print("[Embedding Service] Model loaded successfully.")
+        print("Model loaded successfully.")
 
     return model
 

@@ -195,7 +195,7 @@ def delete_tender(tender_id):
             WHERE id=%s
             AND user_id=%s
             """,
-            (tender_id,session["user_id"])
+            (tender_id, session["user_id"])
         )
 
         result = cursor.fetchone()
@@ -204,23 +204,32 @@ def delete_tender(tender_id):
             flash("Tender not found.", "error")
             return redirect("/dashboard")
 
-        filepath = os.path.join(UPLOAD_FOLDER,result[0])
+        filepath = os.path.join(UPLOAD_FOLDER, result[0])
 
         if os.path.exists(filepath):
-
             try:
                 os.remove(filepath)
-
             except Exception as e:
                 logger.warning(f"Unable to delete file: {filepath} ({e})")
 
+        # Delete comparison reports linked to this tender first
+        cursor.execute(
+            """
+            DELETE FROM comparison_reports
+            WHERE (tender1_id=%s OR tender2_id=%s)
+            AND user_id=%s
+            """,
+            (tender_id, tender_id, session["user_id"])
+        )
+
+        # Delete the tender
         cursor.execute(
             """
             DELETE FROM tenders
             WHERE id=%s
             AND user_id=%s
             """,
-            (tender_id,session["user_id"])
+            (tender_id, session["user_id"])
         )
 
         conn.commit()
@@ -229,7 +238,6 @@ def delete_tender(tender_id):
         return redirect("/dashboard")
 
     except Exception as e:
-
         if conn:
             conn.rollback()
 
@@ -238,10 +246,8 @@ def delete_tender(tender_id):
         return redirect("/dashboard")
 
     finally:
-
         if cursor:
             cursor.close()
-
         if conn:
             conn.close()
 
@@ -514,14 +520,9 @@ def upload():
     # Upload Summary (Console)
     # =====================================================
 
-    logger.info("=" * 60)
+    logger.info("=" * 20)
     logger.info("UPLOAD SUMMARY")
-    logger.info("=" * 60)
-
-    logger.info(f"Uploaded Files  : {len(uploaded_files)}")
-    logger.info(f"Duplicate Files : {len(duplicate_files)}")
-    logger.info(f"Invalid Files   : {len(invalid_files)}")
-    logger.info(f"Failed Files    : {len(failed_files)}")
+    logger.info("=" * 20)
 
     if uploaded_files:
         logger.info("Uploaded:")
@@ -546,7 +547,5 @@ def upload():
 
         for file in failed_files:
             logger.info(f"  ✖ {file}")
-
-    logger.info("=" * 60)
 
     return redirect("/dashboard")

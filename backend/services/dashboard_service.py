@@ -346,17 +346,17 @@ def get_monthly_statistics(user_id):
 # Dashboard Summary (With Redis Caching)
 # =========================================================
 
-def generate_dashboard_summary(user_id, use_cache=True):
+def generate_dashboard_summary(user_id, use_cache=False):
     """
     Generates the complete dashboard summary, serving from Redis
     when cached and falling back to MySQL on cache miss.
     """
-    cache_key = f"dashboard:summary:{user_id}"
+    # cache_key = f"dashboard:summary:{user_id}"
 
-    if use_cache:
-        cached_summary = get_cache(cache_key)
-        if cached_summary is not None:
-            return cached_summary
+    # if use_cache:
+    #     cached_summary = get_cache(cache_key)
+    #     if cached_summary is not None:
+    #         return cached_summary
 
     summary = {
         "total_tenders": get_total_tenders(user_id),
@@ -373,5 +373,5 @@ def generate_dashboard_summary(user_id, use_cache=True):
         "critical_risk_reports": get_total_critical_risk_reports(user_id),
     }
 
-    set_cache(cache_key, summary, ttl=DASHBOARD_CACHE_TTL)
+    # set_cache(cache_key, summary, ttl=DASHBOARD_CACHE_TTL)
     return summary
