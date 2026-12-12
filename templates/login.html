@@ -16,7 +16,7 @@
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     {% for category, message in messages %}
-                        <div class="alert {{ category }}">
+                        <div class="flash-message {{ category }}">
                             {{ message }}
                         </div>
                     {% endfor %}
@@ -25,20 +25,17 @@
 
             <p>Login to your TenderIQ account</p>
 
-            <form method="POST" id="loginForm">
+            <form method="POST" action="/login" id="loginForm">
 
                 <div class="input-group">
                     <label for="email">Email Address</label>
-
                     <input type="email" name="email" id="email" placeholder="Enter your email" required>
                 </div>
 
                 <div class="input-group">
                     <label for="password">Password</label>
-
                     <div class="password-box">
                         <input type="password" id="password" name="password" placeholder="Enter your password" required>
-
                         <span class="toggle-password" onclick="togglePassword('password', this)">
                             <i class="fa-solid fa-eye"></i>
                         </span>
@@ -47,14 +44,12 @@
 
                 <div class="form-options">
                     <label>
-                        <input type="checkbox" name="remember" required>
+                        <input type="checkbox" name="remember">
                         Remember Me
                     </label>
-
-                    <a href="/forgot-password">Forgot Password?</a>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Login</button>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
 
             </form>
 

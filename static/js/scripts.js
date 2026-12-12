@@ -2,107 +2,97 @@
    Show / Hide Password
 ========================================== */
 
-function togglePassword(inputId, icon){
+function togglePassword(inputId, icon) {
     const input = document.getElementById(inputId);
+    if (!input) return;
+
     const eye = icon.querySelector("i");
-
-    if (input.type === "password"){
+    if (input.type === "password") {
         input.type = "text";
-        eye.classList.remove("fa-eye");
-        eye.classList.add("fa-eye-slash");
-    }
-
-    else{
+        if (eye) {
+            eye.classList.remove("fa-eye");
+            eye.classList.add("fa-eye-slash");
+        }
+    } else {
         input.type = "password";
-        eye.classList.remove("fa-eye-slash");
-        eye.classList.add("fa-eye");
+        if (eye) {
+            eye.classList.remove("fa-eye-slash");
+            eye.classList.add("fa-eye");
+        }
     }
 }
 
-/* ==========================================
-   Password Strength Checker
-========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+    /* ==========================================
+       Password Strength Checker
+    ========================================== */
+    const passwordInput = document.getElementById("password");
+    const strengthBox = document.getElementById("passwordStrength");
 
-const passwordInput = document.getElementById("password");
-const strengthBox = document.getElementById("passwordStrength");
+    if (passwordInput && strengthBox) {
+        passwordInput.addEventListener("input", function () {
+            const password = passwordInput.value;
+            let strength = "";
+            let color = "";
 
-if (passwordInput && strengthBox){
-    passwordInput.addEventListener("input", function (){
-        const password = passwordInput.value;
-        let strength = "";
-        let color = "";
+            if (password.length === 0) {
+                strength = "";
+            } else if (password.length < 6) {
+                strength = "Weak Password (minimum 6 characters)";
+                color = "#dc2626";
+            } else if (
+                /[A-Z]/.test(password) &&
+                /[a-z]/.test(password) &&
+                /[0-9]/.test(password)
+            ) {
+                strength = "Strong Password";
+                color = "#16a34a";
+            } else {
+                strength = "Medium Password";
+                color = "#f59e0b";
+            }
 
-        if (password.length === 0){
-            strength = "";
-        }
+            strengthBox.textContent = strength;
+            strengthBox.style.color = color;
+        });
+    }
 
-        else if (password.length < 6){
-            strength = "Weak Password";
-            color = "#dc2626";
-        }
+    /* ==========================================
+       Register Form Validation + Loading State
+    ========================================== */
+    const registerForm = document.getElementById("registerForm");
 
-        else if(
-            password.match(/[A-Z]/) &&
-            password.match(/[a-z]/) &&
-            password.match(/[0-9]/)
-        ) 
-        {
-            strength = "Strong Password";
-            color = "#16a34a";
-        }
+    if (registerForm) {
+        registerForm.addEventListener("submit", function (event) {
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm_password").value;
 
-        else{
-            strength = "Medium Password";
-            color = "#f59e0b";
-        }
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                alert("Passwords do not match.");
+                return;
+            }
 
-        strengthBox.textContent = strength;
-        strengthBox.style.color = color;
-    });
-}
+            const button = registerForm.querySelector('button[type="submit"]');
+            if (button) {
+                button.disabled = true;
+                button.textContent = "Creating Account...";
+            }
+        });
+    }
 
-/* ==========================================
-   Confirm Password Validation
-========================================== */
+    /* ==========================================
+       Login Form Loading State
+    ========================================== */
+    const loginForm = document.getElementById("loginForm");
 
-const registerForm = document.getElementById("registerForm");
-
-if (registerForm){
-    registerForm.addEventListener("submit", function (event){
-        const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirm_password").value;
-
-        if (password !== confirmPassword){
-            alert("Passwords do not match.");
-            event.preventDefault();
-        }
-    });
-}
-
-/* ==========================================
-   Loading Button Animation
-========================================== */
-
-const loginForm = document.getElementById("loginForm");
-
-if (loginForm){
-    loginForm.addEventListener("submit", function (){
-        const button = loginForm.querySelector("button");
-        button.disabled = true;
-        button.innerHTML = "Logging in...";
-    });
-}
-
-if (registerForm){
-    registerForm.addEventListener("submit", function (){
-        const button = registerForm.querySelector("button");
-        button.disabled = true;
-        button.innerHTML = "Creating Account...";
-    });
-}
-
-/* ==========================================
-   Welcome Message
-========================================== */
-
-console.log("TenderIQ Authentication Module Loaded Successfully.");
+    if (loginForm) {
+        loginForm.addEventListener("submit", function () {
+            const button = loginForm.querySelector('button[type="submit"]');
+            if (button) {
+                button.disabled = true;
+                button.textContent = "Logging in...";
+            }
+        });
+    }
+});

@@ -1,90 +1,79 @@
-// ==========================================
-// Dashboard JavaScript
-// ==========================================
+/* ==========================================
+   TenderIQ Dashboard JavaScript
+========================================== */
 
-// ==========================================
-// Upload Form
-// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+    // ==========================================
+    // Upload Form Handling
+    // ==========================================
+    const uploadForm = document.getElementById("uploadForm") || document.querySelector(".upload-form");
+    const tenderFiles = document.getElementById("tenderFiles") || (uploadForm ? uploadForm.querySelector('input[type="file"]') : null);
+    const uploadButton = document.getElementById("uploadButton") || (uploadForm ? uploadForm.querySelector('button[type="submit"]') : null);
+    const selectedFiles = document.getElementById("selectedFiles");
 
-const uploadForm = document.getElementById("uploadForm");
-const uploadButton = document.getElementById("uploadButton");
-const tenderFiles = document.getElementById("tenderFiles");
-const selectedFiles = document.getElementById("selectedFiles");
+    if (tenderFiles && selectedFiles) {
+        tenderFiles.addEventListener("change", function () {
+            if (this.files.length === 0) {
+                selectedFiles.innerHTML = "";
+                return;
+            }
 
-// ==========================================
-// Compare Form
-// ==========================================
+            let html = "<strong>Selected Files</strong><br><br>";
+            for (const file of this.files) {
+                html += "📄 " + file.name + "<br>";
+            }
+            selectedFiles.innerHTML = html;
+        });
+    }
 
-const compareForm = document.getElementById("compareForm");
+    if (uploadForm) {
+        uploadForm.addEventListener("submit", function (e) {
+            if (tenderFiles && tenderFiles.files.length === 0) {
+                e.preventDefault();
+                alert("Please select at least one tender file.");
+                return;
+            }
 
-// ==========================================
-// Show Selected Files
-// ==========================================
+            if (uploadButton) {
+                uploadButton.disabled = true;
+                uploadButton.textContent = "Uploading...";
+            }
+        });
+    }
 
-if(tenderFiles){
-    tenderFiles.addEventListener("change",function(){
-        if(this.files.length===0){
-            selectedFiles.innerHTML="";
-            return;
-        }
-        
-        let html="<strong>Selected Files</strong><br><br>";
+    // ==========================================
+    // Compare Form Validation & Loading State
+    // ==========================================
+    const compareForm = document.getElementById("compareForm");
 
-        for(let file of this.files){
-            html+="📄 "+file.name+"<br>";
-        }
-        selectedFiles.innerHTML=html;
-    });
+    if (compareForm) {
+        compareForm.addEventListener("submit", function (e) {
+            const checked = document.querySelectorAll('input[name="selected_tenders"]:checked');
 
-}
+            if (checked.length !== 2) {
+                e.preventDefault();
+                alert("Please select exactly TWO tenders to compare.");
+                return;
+            }
 
-// ==========================================
-// Upload Validation
-// ==========================================
+            const compareBtn = compareForm.querySelector('button[type="submit"]');
+            if (compareBtn) {
+                compareBtn.disabled = true;
+                compareBtn.textContent = "Analyzing Tenders (AI)...";
+            }
+        });
+    }
 
-if(uploadForm){
-    uploadForm.addEventListener("submit",function(e){
+    // ==========================================
+    // Delete Confirmation
+    // ==========================================
+    const deleteButtons = document.querySelectorAll(".delete-link");
 
-        if(tenderFiles.files.length===0){
-            e.preventDefault();
-            alert("Please select at least one file.");
-            return;
-        }
-        
-        uploadButton.disabled=true;
-        uploadButton.innerText="Uploading...";
-    });
-
-}
-
-// ==========================================
-// Compare Validation
-// ==========================================
-
-if(compareForm){
-    compareForm.addEventListener("submit",function(e){
-        const checked=document.querySelectorAll('input[name="selected_tenders"]:checked');
-        
-        if(checked.length!==2){
-            e.preventDefault();
-            alert("Please select exactly TWO tenders.");
-        }
-    });
-
-}
-
-// ==========================================
-// Delete Confirmation
-// ==========================================
-
-const deleteButtons=document.querySelectorAll(".delete-link");
-
-deleteButtons.forEach(function(button){
-    button.addEventListener("click",function(e){
-        const answer=confirm("Do you really want to delete this tender?");
-        
-        if(!answer){
-            e.preventDefault();
-        }
+    deleteButtons.forEach(function (button) {
+        button.addEventListener("click", function (e) {
+            if (!confirm("Do you really want to delete this tender?")) {
+                e.preventDefault();
+            }
+        });
     });
 });

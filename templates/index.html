@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TenderIQ</title>
+    <title>TenderIQ | AI-Powered Tender Comparison</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
 </head>
 <body>
 
@@ -17,13 +16,17 @@
             <h1 class="logo">TenderIQ</h1>
 
             <p class="subtitle">
-                AI-Assisted Tender Comparison &
-                Analysis Platform
+                AI-Assisted Tender Comparison &amp; Analysis Platform
             </p>
 
             <div class="hero-buttons">
-                <a href="/login" class="btn btn-primary">Login</a>
-                <a href="/register" class="btn btn-secondary">Register</a>
+                {% if session.get('user_id') %}
+                    <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+                    <a href="/logout" class="btn btn-secondary">Logout</a>
+                {% else %}
+                    <a href="/login" class="btn btn-primary">Login</a>
+                    <a href="/register" class="btn btn-secondary">Register</a>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -35,40 +38,35 @@
         <h2>Why TenderIQ?</h2>
 
         <div class="feature-grid">
-
             <div class="feature-card">
                 <h3>📂 Upload</h3>
-                <p>Upload PDF, DOCX and TXT tender documents.</p>
+                <p>Upload PDF, DOCX, and TXT tender documents.</p>
             </div>
 
             <div class="feature-card">
                 <h3>🤖 AI Comparison</h3>
-                <p>
-                    Compare multiple tenders using
-                    NLP and LLM.
-                </p>
+                <p>Compare multiple tenders using semantic NLP embeddings.</p>
             </div>
 
             <div class="feature-card">
                 <h3>📊 Clause Analysis</h3>
-                <p>Extract important clauses automatically.</p>
+                <p>Extract and evaluate important commercial clauses automatically.</p>
             </div>
 
             <div class="feature-card">
                 <h3>📑 Executive Summary</h3>
-                <p>Generate concise AI summaries.</p>
+                <p>Generate concise AI-driven procurement summaries.</p>
             </div>
 
             <div class="feature-card">
                 <h3>🏆 Tender Ranking</h3>
-                <p>Rank tenders according to similarity and quality.</p>
+                <p>Rank clauses according to similarity and risk severity.</p>
             </div>
 
             <div class="feature-card">
-                <h3>📄 PDF Reports</h3>
-                <p>Export professional comparison reports.</p>
+                <h3>📄 Print Reports</h3>
+                <p>Export clean, structured comparison reports.</p>
             </div>
-
         </div>
     </section>
 
@@ -76,11 +74,7 @@
     <!-- Footer -->
     <!-- ========================= -->
     <footer>
-        <p>
-            © 2026 TenderIQ |
-            AI-Powered Tender Comparison &
-            Analysis System
-        </p>
+        <p>© 2026 TenderIQ | AI-Powered Tender Comparison &amp; Analysis System</p>
     </footer>
 </body>
 </html>
