@@ -24,13 +24,9 @@ def generate_header(tender1_name, tender2_name):
     TenderIQ AI Comparison Report
     =========================================================
 
-    Tender 1
+    Tender 1:-{tender1_name}
 
-    {tender1_name}
-
-    Tender 2
-
-    {tender2_name}
+    Tender 2:-{tender2_name}
 
     =========================================================
     """
@@ -85,25 +81,17 @@ def generate_summary(comparison):
         )
 
     return f"""
-    Overall Similarity
+    Overall Similarity:-{similarity} %
 
-    {similarity} %
-
-    Overall Match
-
-    {level}
+    Overall Match:-{level}
 
     =========================================================
 
-    Conclusion
-
-    {conclusion}
+    Conclusion:-{conclusion}
 
     =========================================================
 
-    Recommendation
-
-    {recommendation}
+    Recommendation:-{recommendation}
 
     =========================================================
     """
@@ -161,46 +149,27 @@ def generate_statistics(comparison):
 
     return f"""
     Statistics
-    
-    Total Clauses
-    
-    {comparison["total_clauses"]}
+    ============================================
 
-    Matched Clauses
+    Total Clauses:-{comparison["total_clauses"]}
 
-    {comparison["matched_clauses"]}
+    Matched Clauses:- {comparison["matched_clauses"]}
 
-    Excellent Matches
+    Excellent Matches:-{excellent}
 
-    {excellent}
+    Good Matches:-{good}
 
-    Good Matches
+    Moderate Matches:-{moderate}
 
-    {good}
+    Low Matches:-{low}
 
-    Moderate Matches
+    Poor Matches:-{poor}
 
-    {moderate}
+    High Risk Clauses:-{high_risk}
 
-    Low Matches
+    Medium Risk Clauses:-{medium_risk}
 
-    {low}
-
-    Poor Matches
-
-    {poor}
-
-    High Risk Clauses
-
-    {high_risk}
-
-    Medium Risk Clauses
-
-    {medium_risk}
-
-    Low Risk Clauses
-
-    {low_risk}
+    Low Risk Clauses:-{low_risk}
 
     =========================================================
     """
@@ -241,51 +210,29 @@ def generate_clause_analysis(comparison):
         Clause {index}
         ----------------------------------------------------
         
-        Original Clause
+        Original Clause:-{clause["clause"]}
 
-        {clause["clause"]}
+        Matched Clause:-{clause["best_match"]}
 
-        Matched Clause
+        Similarity:-{clause["similarity"]} %
 
-        {clause["best_match"]}
+        Match Level:-{clause["level"]}
 
-        Similarity
+        Difference Summary:-{difference["summary"]}
 
-        {clause["similarity"]} %
+        Added Keywords:-{added}
 
-        Match Level
-
-        {clause["level"]}
-
-        Difference Summary
-
-        {difference["summary"]}
-
-        Added Keywords
-
-        {added}
-
-        Removed Keywords
-
-        {removed}
+        Removed Keywords:-{removed}
 
         ==================== RISK ====================
 
-        Risk Score
+        Risk Score:-{risk["score"]}
 
-        {risk["score"]}
+        Risk Level:-{risk["level"]}
 
-        Risk Level
+        Risk Reason:-{risk["reason"]}
 
-        {risk["level"]}
-
-        Risk Reason
-
-        {risk["reason"]}
-
-        Recommendation
-
-        {risk["recommendation"]}
+        Recommendation:-{risk["recommendation"]}
 
         ====================================================
         """
@@ -302,13 +249,9 @@ def generate_footer(comparison):
     
     =========================================================
 
-    Total Clauses Compared
+    Total Clauses Compared:-{comparison["total_clauses"]}
 
-    {comparison["total_clauses"]}
-
-    Overall Similarity
-
-    {comparison["similarity"]} %
+    Overall Similarity:-{comparison["similarity"]} %
 
     =========================================================
 

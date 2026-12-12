@@ -2,7 +2,7 @@ import json
 import os
 import redis
 
-_redis_pool = redis.ConnectionPool(
+redis_pool = redis.ConnectionPool(
     host=os.getenv("REDIS_HOST", "localhost"),
     port=int(os.getenv("REDIS_PORT", 6379)),
     db=int(os.getenv("REDIS_DB", 0)),
@@ -13,7 +13,7 @@ _redis_pool = redis.ConnectionPool(
 
 def get_redis_client() -> redis.Redis:
     """Return a Redis client backed by the shared connection pool."""
-    return redis.Redis(connection_pool=_redis_pool)
+    return redis.Redis(connection_pool=redis_pool)
 
 
 def set_cache(key: str, data, ttl: int = 600) -> bool:
