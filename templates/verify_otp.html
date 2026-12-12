@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TenderIQ - Verify OTP</title>
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/verify_otp.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/verify_otp.css') }}">
 </head>
 <body>
     <div class="otp-card">
@@ -29,28 +29,48 @@
             {% endif %}
         {% endwith %}
 
-        <form action="/verify-otp" method="POST">
+        <form action="/verify-otp" method="POST" id="verifyOtpForm">
             <input
                 type="text"
                 name="otp"
                 class="otp-input"
                 maxlength="6"
-                pattern="\d{6}"
+                pattern="[0-9]{6}"
                 inputmode="numeric"
                 placeholder="000000"
                 autocomplete="one-time-code"
                 required
                 autofocus
             >
-            <button type="submit" class="btn-primary">Verify &amp; Continue</button>
+            <button type="submit" class="btn-primary" id="verifyBtn">Verify &amp; Continue</button>
         </form>
 
         <div class="actions-row">
-            <form action="/resend-otp" method="POST" style="display:inline;">
-                <button type="submit" class="btn-link">Resend OTP</button>
+            <form action="/resend-otp" method="POST" id="resendOtpForm">
+                <button type="submit" class="btn-link" id="resendBtn">Resend OTP</button>
             </form>
             <a href="/login" class="back-link">Back to Login</a>
         </div>
     </div>
+
+    <script>
+        const verifyForm = document.getElementById("verifyOtpForm");
+        const verifyBtn = document.getElementById("verifyBtn");
+        if (verifyForm && verifyBtn) {
+            verifyForm.addEventListener("submit", function () {
+                verifyBtn.disabled = true;
+                verifyBtn.textContent = "Verifying...";
+            });
+        }
+
+        const resendForm = document.getElementById("resendOtpForm");
+        const resendBtn = document.getElementById("resendBtn");
+        if (resendForm && resendBtn) {
+            resendForm.addEventListener("submit", function () {
+                resendBtn.disabled = true;
+                resendBtn.textContent = "Sending...";
+            });
+        }
+    </script>
 </body>
 </html>

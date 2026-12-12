@@ -18,7 +18,6 @@
         <!-- ========================= -->
         <div class="card">
             <div class="info">
-
                 <div>
                     <label>Tender Name</label>
                     <p>{{ tender[0] }}</p>
@@ -36,12 +35,10 @@
 
                 <div>
                     <label>File Type</label>
-
                     <span class="badge">
-                        {{ tender[1].split('.')[-1].upper() }}
+                        {{ tender[1].rsplit('.', 1)[-1].upper() if tender[1] and '.' in tender[1] else 'DOCUMENT' }}
                     </span>
                 </div>
-
             </div>
         </div>
 
@@ -49,37 +46,32 @@
         <!-- Extracted Text -->
         <!-- ========================= -->
         <div class="card">
-
             <div class="text-header">
                 <h2>Extracted Tender Text</h2>
 
-                <div>
-                    <button id="copyBtn">📋 Copy</button>
-                    <button id="downloadBtn">⬇ Download</button>
+                <div class="text-actions">
+                    <button type="button" id="copyBtn">📋 Copy</button>
+                    <button type="button" id="downloadBtn">⬇ Download</button>
                 </div>
             </div>
 
             <textarea id="tenderText" readonly>{{ tender[2] }}</textarea>
 
             <div class="stats">
-                <span id="wordCount"></span>
-                <span id="charCount"></span>
+                <span id="wordCount">Words : 0</span>
+                <span id="charCount">Characters : 0</span>
             </div>
-
         </div>
 
         <!-- ========================= -->
         <!-- Actions -->
         <!-- ========================= -->
         <div class="actions">
-            <a href="/dashboard">
-                <button>← Back to Dashboard</button>
-            </a>
+            <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
         </div>
-
     </div>
 
-    <div id="toast">
+    <div id="toast" role="status" aria-live="polite">
         Copied Successfully!
     </div>
 

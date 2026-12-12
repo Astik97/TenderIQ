@@ -15,6 +15,12 @@ body {
     padding: 20px;
 }
 
+.otp-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
 .otp-card {
     background: #ffffff;
     width: 100%;
@@ -38,7 +44,8 @@ body {
     margin-bottom: 22px;
 }
 
-.info-pill {
+.info-pill,
+.info-banner {
     background-color: #dcfce7;
     color: #166534;
     padding: 10px 14px;
@@ -46,10 +53,11 @@ body {
     font-size: 14px;
     font-weight: 500;
     margin-bottom: 20px;
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
-.flash {
+.flash,
+.flash-msg {
     padding: 10px 14px;
     border-radius: 8px;
     font-size: 13.5px;
@@ -57,23 +65,28 @@ body {
     text-align: left;
 }
 
-.flash.error {
+.flash.error,
+.flash-msg.error {
     background-color: #fee2e2;
     color: #991b1b;
 }
 
-.flash.warning {
+.flash.warning,
+.flash-msg.warning {
     background-color: #fef3c7;
     color: #92400e;
 }
 
 .flash.info,
-.flash.success {
+.flash.success,
+.flash-msg.info,
+.flash-msg.success {
     background-color: #dcfce7;
     color: #166534;
 }
 
-.otp-input {
+.otp-input,
+.otp-form input {
     width: 100%;
     padding: 14px;
     font-size: 24px;
@@ -87,11 +100,13 @@ body {
     transition: border-color 0.2s;
 }
 
-.otp-input:focus {
+.otp-input:focus,
+.otp-form input:focus {
     border-color: #0d47a1;
 }
 
-.btn-primary {
+.btn-primary,
+.verify-btn {
     width: 100%;
     padding: 12px;
     background-color: #0d47a1;
@@ -104,11 +119,13 @@ body {
     transition: background-color 0.2s;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.verify-btn:hover {
     background-color: #1565c0;
 }
 
-.actions-row {
+.actions-row,
+.otp-footer {
     margin-top: 18px;
     display: flex;
     justify-content: space-between;
@@ -117,7 +134,8 @@ body {
     font-size: 13.5px;
 }
 
-.btn-link {
+.btn-link,
+.resend-link {
     background: none;
     border: none;
     color: #0d47a1;
