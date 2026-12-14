@@ -59,7 +59,12 @@
             <p id="selectedFiles"></p>
             
             <form id="uploadForm" action="/upload" method="POST" enctype="multipart/form-data">
-                <input id="tenderFiles" type="file" name="tender_files" multiple required>
+                <div class="file-upload-wrapper">
+                    <input id="tenderFiles" class="file-input-hidden" type="file" name="tender_files" multiple>
+                    <label for="tenderFiles" class="choose-files-btn">
+                        📁 Choose Tender Files
+                    </label>
+                </div>
                 <button id="uploadButton" type="submit">Upload Files</button>
             </form>
         </section>
